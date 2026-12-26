@@ -109,6 +109,13 @@ export default defineConfig({
   },
   markdown: {
     config: (md) => {
+      // 为新增外层包裹的块公式保留键盘焦点。
+      const renderMathBlock = md.renderer.rules.math_block!;
+      md.renderer.rules.math_block = (tokens, idx, options, env, self) =>
+        renderMathBlock(tokens, idx, options, env, self).replace(
+          /<mjx-container\b(?![^>]*\btabindex=)/,
+          '<mjx-container tabindex="0"',
+        );
       md.use(BiDirectionalLinks());
       md.use(tasklist, {
         // your options, optional
